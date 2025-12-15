@@ -178,6 +178,10 @@
   <ItemGroup>
     <ClCompile Include="Chapter 7 programming project.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CorrectAnswers.txt" />
+    <Text Include="StudentAnswers.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
