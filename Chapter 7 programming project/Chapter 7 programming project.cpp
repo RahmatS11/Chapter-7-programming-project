@@ -1,20 +1,79 @@
-// Chapter 7 programming project.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+using namespace std;
 
-int main()
-{
-    std::cout << "Hello World!\n";
+void getTeams(const string& filename, vector<string>& list);
+int findWinner(const string& team, const vector<string>& winners);
+void displayTeams(const vector<string>& teams);
+
+int main() {
+    vector<string> teams;
+    vector<string> winners;
+
+    getTeams("Teams.txt", teams);
+    getTeams("WorldSeriesWinners.txt", winners);
+
+    displayTeams(teams);
+
+    cout << "\nEnter a team name exactly as shown (type quit to stop).\n";
+
+    string teamName;
+    while (true) {
+        cout << "\nTeam: ";
+        getline(cin, teamName);
+
+        if (teamName == "quit") break;
+
+        int count = findWinner(teamName, winners);
+        cout << teamName << " won the World Series " << count
+            << " time(s) from 1903 to 2012." << endl;
+    }
+
+    cout << "\nDone.\n";
+    return 0;
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+/*
+Function: getTeams
+Purpose : Reads each line from filename and pushes into vector.
+*/
+void getTeams(const string& filename, vector<string>& list) {
+    ifstream fin(filename);
+    if (!fin) {
+        cout << "Error: Could not open file: " << filename << endl;
+        exit(1);
+    }
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+    string line;
+    while (getline(fin, line)) {
+        if (!line.empty()) list.push_back(line);
+    }
+
+    fin.close();
+}
+
+/*
+Function: findWinner
+Purpose : Counts occurrences of team in winners vector (range-based for loop).
+*/
+int findWinner(const string& team, const vector<string>& winners) {
+    int count = 0;
+    for (const string& w : winners) {
+        if (w == team) count++;
+    }
+    return count;
+}
+
+/*
+Function: displayTeams
+Purpose : Prints the team list to screen.
+*/
+void displayTeams(const vector<string>& teams) {
+    cout << "World Series Teams List\n";
+    cout << "----------------------\n";
+    for (const string& t : teams) {
+        cout << t << endl;
+    }
+}
